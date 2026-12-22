@@ -57,6 +57,32 @@ arithmetic between durations and dates whose parameter types nucleus
 does not infer yet, `JSONField`'s SQL-null against JSON-null cases and
 `EXPLAIN`'s formats.
 
+## A pool
+
+> **New in 0.4.6.** `OPTIONS: {"pool": True}` lends connections from a `nucleus.Pool`.
+
+```python
+DATABASES = {
+    "default": {
+        "ENGINE": "django_nucleus", ...,
+        "CONN_MAX_AGE": 0,
+        "OPTIONS": {"pool": True},   # or {"max_size": 20, "timeout": 10, ...}
+    },
+}
+```
+
+As Django's PostgreSQL backend's pool: the process's threads take their
+connections from one pool per alias, and give them back when Django
+closes them at each request's end (`CONN_MAX_AGE` must be 0).  A
+connection is left as its login left it (`DISCARD ALL`) before another
+request has it.  The options are `nucleus.Pool`'s (`min_size`,
+`max_size`, `timeout`, `max_lifetime`, `max_idle`; the Python driver's
+README).  `connection.close_pool()` closes it.
+
+A cursor's rows are its own: a query run while `QuerySet.iterator()`
+reads (a related object, a count) no longer cuts it short (fixed in
+0.4.6, by `nucleus-db` 0.3.0).
+
 ## A cache
 
 > **New in 0.4.6.** `django_nucleus.cache.NucleusCache`, Django's cache on a nucleus table.
@@ -135,4 +161,4 @@ fail on their own.  Measured: bench/django_backends.py.
 
 MIT — see [LICENSE](LICENSE).  The database itself is AGPL-3.0-only; a
 program that reaches a nucleus server through this backend is not bound
-by it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/7bd4b884bda7bf1a35af447532d3dda7e8ebfecb/COPYRIGHT)).
+by it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/b201412fddb902cc4d8f52492b6de22056a1d4be/COPYRIGHT)).
