@@ -103,12 +103,16 @@ KEY, value bytea, expires timestamptz`) whose rows the server deletes
 when their time is past (`SET EXPIRY`) — no culling, no
 `createcachetable`.  `DATABASE` is the `DATABASES` alias it lives in
 (`default`); `ENGINE: "lsm"` keeps it in an LSM table, for caches written
-more than read.  `add` and `incr` are atomic (one statement; `incr`'s
-conflicts retried); every write is the transaction's, so an entry written
+more than read.  `add` and `incr` are atomic (one statement; a
+transaction of its own); a write that conflicts with another's of the
+same key is tried again, unless it is inside your `transaction.atomic()`
+(then your transaction gets the `40001`, to try again whole); every write is the transaction's, so an entry written
 in `transaction.atomic()` is gone with its rollback, and a cache cleared
 in the transaction that changed the data is cleared only if the change
 commits.  The application's migration makes the tables (`migrate`); a
 cache added later is made by `manage.py nucleus_setup`.
+
+> **Changed in 0.2.1.** Every write of the cache is tried again on a conflict when it is a transaction of its own, as `incr` was; before, `set_many`, `delete_many` and the others could fail with `40001` when others wrote the same keys at once.
 
 ## Tasks
 
@@ -161,4 +165,4 @@ fail on their own.  Measured: bench/django_backends.py.
 
 MIT — see [LICENSE](LICENSE).  The database itself is AGPL-3.0-only; a
 program that reaches a nucleus server through this backend is not bound
-by it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/b201412fddb902cc4d8f52492b6de22056a1d4be/COPYRIGHT)).
+by it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/b3644b485fa5fbffd164b15e638e0e10035598a7/COPYRIGHT)).
