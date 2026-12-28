@@ -165,4 +165,4 @@ fail on their own.  Measured: bench/django_backends.py.
 
 MIT — see [LICENSE](LICENSE).  The database itself is AGPL-3.0-only; a
 program that reaches a nucleus server through this backend is not bound
-by it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/3cee95938df0b37c214871fb447ef42cf7c98b04/COPYRIGHT)).
+by it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/1b14e11b86d2b3ea3da5282c78470a998f5da2bd/COPYRIGHT)).
