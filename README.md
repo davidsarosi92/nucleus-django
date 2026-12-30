@@ -34,6 +34,13 @@ DATABASES = {
 # DATABASES = {"default": {"ENGINE": "django_nucleus", "NAME": "file:app.db"}}
 ```
 
+A database in the process is kept encrypted under a key of yours with
+`"OPTIONS": {"encryption_key": key}` (32 bytes; `nucleus-db` 0.3.9): a new
+one is made under it, an existing one opens with its own alone.  Without
+the key the data is lost.
+
+> **New in 0.5.5.** `OPTIONS["encryption_key"]`, in the package's 0.2.9.
+
 What Django asks of a database, nucleus mostly is: migrations (DDL is
 transactional, so a failed migration leaves nothing behind), the ORM's
 queries (joins, aggregates, window functions, `Subquery`, `union()` with
@@ -165,4 +172,4 @@ fail on their own.  Measured: bench/django_backends.py.
 
 MIT — see [LICENSE](LICENSE).  The database itself is AGPL-3.0-only; a
 program that reaches a nucleus server through this backend is not bound
-by it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/2feec557b939c32d520649efbc6ce1255822e32a/COPYRIGHT)).
+by it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/b210fd485d875230f2afbfae78ec2796b0c3b438/COPYRIGHT)).
